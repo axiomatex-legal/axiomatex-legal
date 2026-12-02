@@ -1,10 +1,11 @@
 # AxiomaTeX Privacy Policy
 
-**Last Updated:** November 2026  
-**Publisher:** Juan Samuel A. Ordonio (AxiomaTeX)  
+**Last Updated:** December 2026  
+**Author & Publisher:** Juan Samuel A. Ordonio (`SertackerTex`)  
 **Privacy & Support Contact:** `jaordonioaxiomatex@gmail.com`  
 **Official Privacy Policy URL:** https://axiomatex-legal.github.io/axiomatex-legal/PRIVACY-POLICY  
-**Applies To:** AxiomaTeX Desktop Application for Windows (Microsoft Store MSIX/APPX edition and authorized direct commercial editions)
+**Official Source Repository (GNU AGPL-3.0):** https://github.com/axiomatex-legal/AxiomaTeX  
+**Applies To:** AxiomaTeX Desktop Application for Windows (official Microsoft Store MSIX/APPX builds, official direct installer builds, and builds compiled from the official source repository)
 
 ---
 
@@ -14,7 +15,7 @@
 
 - **Zero Telemetry & Zero Analytics:** AxiomaTeX contains no analytics trackers, crash-reporting beacons, behavioral telemetry, or advertising frameworks.
 - **100% Local Vault Storage:** All notes, Beamer presentations, Render documents, mathematical drawings, PDF highlights, Annotation Notes, search indexes, and backups are stored locally on your own computer in folders you control.
-- **Local Offline Compilation:** PDFLaTeX typesetting, BibTeX processing, PDF rendering, English dictionary lookup, and spellchecking execute locally on your device.
+- **Local Offline Compilation:** PDFLaTeX, experimental TeXyoN, and (once its optional non-executable TeX Live 2026 data pack is cached) XeLaTeX and LuaLaTeX typesetting, BibTeX processing, PDF rendering, English dictionary lookup, and spellchecking execute locally on your device.
 
 ---
 
@@ -29,7 +30,7 @@ Local data consists solely of:
 
 1. **Vault Content:** Your `.tex` sources, attachments, drawings, project files (`.sty`, `.cls`, `.bib`, `.bst`), managed PDF copies, and revision history snapshots.
 2. **Application Preferences:** Window layout, reading preset selections, appearance settings, personal spelling dictionary words, and expression clipboard entries.
-3. **Cached Fonts & TeX Packages:** Licensed `.ttf`/`.otf` fonts you import and compatible TeX Live packages downloaded at your request.
+3. **Cached Fonts, TeX Packages & Optional TeX Engine Data Packs:** Licensed `.ttf`/`.otf` fonts you import, compatible TeX Live 2023 packages downloaded at your request (`tex-packages`), and—if you explicitly opt into XeLaTeX or LuaLaTeX—the optional one-time SHA-512-verified non-executable TeX Live 2026 data pack (`<userData>/tex-engines/busytex/texlive-recommended.data`).
 4. **Optional Third-Party API Credentials:** If you choose to configure your own Mathpix API Application ID and API Key for optional Image-to-LaTeX OCR and select "Remember credentials", AxiomaTeX encrypts those credentials locally using Windows Data Protection API (`safeStorage` OS encryption) when available, or holds them in memory for the current session only. Credentials are never written into vault files, notes, or portable JSON backups.
 
 You can back up, move, inspect, or delete your local vault files and local application data at any time. Uninstalling the direct installer leaves your existing vaults and notes intact; for Microsoft Store MSIX installations, always export a portable JSON backup or keep your vaults in regular folders such as `Documents` before uninstalling, as Windows removes the isolated MSIX `LocalCache` package folder upon app removal.
@@ -40,8 +41,8 @@ You can back up, move, inspect, or delete your local vault files and local appli
 
 AxiomaTeX works offline out of the box and makes **no background network connections** on its own. Network requests occur **only** in the following three user-initiated situations:
 
-### 3.1 On-Demand TeX Live Package Downloads
-When a document requests a LaTeX package that is not in the bundled core set or your local package cache, AxiomaTeX queries and downloads compatible TeX Live 2023 archive packages over HTTPS from public CTAN / TeX Users Group historical mirrors (such as `ftp.tu-chemnitz.de` / `tug.org/historic`) and verifies package SHA-512 checksums locally. Only standard HTTPS file requests for package archive names are sent; no executable scripts or binaries are downloaded or executed, and none of your note text or personal information is transmitted.
+### 3.1 On-Demand TeX Live Package & Data Pack Downloads
+All WebAssembly compiler binaries (default PDFLaTeX, XeLaTeX/LuaLaTeX BusyTeX, and experimental TeXyoN with its 63-package offline pack) are bundled statically inside the installed application with zero background downloads. When a PDFLaTeX document requests a LaTeX package that is not in the bundled core set or your local package cache, AxiomaTeX queries and downloads compatible TeX Live 2023 archive packages over HTTPS from public CTAN / TeX Users Group historical mirrors (such as `ftp.tu-chemnitz.de` / `tug.org/historic`) and verifies package SHA-512 checksums locally. Likewise, if you explicitly opt into **XeLaTeX** or **LuaLaTeX** for a note and click **Download TeX Live 2026 pack**, AxiomaTeX downloads the pinned `texlive-recommended.data` non-executable TeX data pack over HTTPS from GitHub Releases (`github.com`, `objects.githubusercontent.com`, and `release-assets.githubusercontent.com`) and verifies its SHA-512 digest locally before caching it for offline use (experimental **TeXyoN** runs strictly offline with zero network downloads). Only standard HTTPS file requests for static TeX data files are sent; no executable scripts or binaries are downloaded or executed, and none of your note text or personal information is transmitted.
 
 ### 3.2 Direct HTTPS Font Import
 If you explicitly paste an `https://` font URL into **Appearance → Fonts → Import font from URL**, AxiomaTeX downloads that specific `.ttf` or `.otf` font file directly from the URL you supplied.
@@ -56,10 +57,10 @@ AxiomaTeX includes an optional integration with the [Mathpix OCR API](https://ma
 
 ## 4. Storefront & Purchase Processing
 
-When you purchase AxiomaTeX through an authorized commercial platform—such as the **Microsoft Store** or an authorized direct storefront—billing, payment processing, tax calculation, and order receipts are handled directly by that platform under its respective privacy policy:
+When you purchase an official signed build of AxiomaTeX through an authorized platform—such as the **Microsoft Store** or an authorized direct storefront—billing, payment processing, tax calculation, and order receipts are handled directly by that platform under its respective privacy policy:
 
 - **Microsoft Store:** Governed by the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement). Publisher does not receive your payment card numbers or personal billing details from Microsoft; Partner Center provides only aggregated sales/payout reporting and standard Store entitlement status.
-- **Direct Commercial Storefronts:** Governed by the authorized checkout provider's privacy policy. Order contact details are used solely to deliver your download, license receipt, product updates, and customer support responses.
+- **Direct Official Storefronts:** Governed by the authorized checkout provider's privacy policy. Order contact details are used solely to deliver your download, receipt, product updates, and customer support responses.
 
 ---
 
