@@ -1,6 +1,6 @@
 # AxiomaTeX — Official Legal, Privacy, Trademark & Support Portal
 
-**Software:** AxiomaTeX Desktop Application for Windows (1.22.0)  
+**Software:** AxiomaTeX Desktop Application for Windows (1.22.1)  
 **Author, Copyright & Trademark Owner:** Juan Samuel A. Ordonio (SertackerTex)  
 **Source Code License:** GNU Affero General Public License, Version 3.0 (AGPL-3.0-only)  
 **Official Public Source Repository:** [https://github.com/axiomatex-legal/AxiomaTeX](https://github.com/axiomatex-legal/AxiomaTeX)  
